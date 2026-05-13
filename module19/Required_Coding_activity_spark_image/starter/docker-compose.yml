@@ -3,7 +3,8 @@ version: "3.9"
 services:
   spark:
     image: apache/spark:3.5.1
-    container_name: spark
+    # Keeping the container name as bitnami_spark_1 to match the original configuration and avoid potential issues with existing scripts or configurations that reference this name.
+    container_name: bitnami_spark_1
     hostname: spark
 
     environment:
@@ -33,7 +34,8 @@ services:
 
   spark-worker:
     image: apache/spark:3.5.1
-    container_name: spark-worker
+    # Keeping the container name as bitnami_spark-worker-1 to match the original configuration and avoid potential issues with existing scripts or configurations that reference this name.
+    container_name: bitnami_spark-worker-1
     hostname: spark-worker
 
     depends_on:
