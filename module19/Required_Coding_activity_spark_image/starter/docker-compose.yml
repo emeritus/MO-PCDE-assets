@@ -17,11 +17,11 @@ services:
 
       SPARK_USER: spark
 
-      PATH: /opt/spark/bin:/opt/spark/sbin:$PATH
+      # PATH: /opt/spark/bin:/opt/spark/sbin:$PATH
 
     command: >
       bash -c "
-        start-master.sh &&
+        /opt/spark/sbin/start-master.sh &&
         tail -f /dev/null
       "
 
@@ -55,13 +55,13 @@ services:
 
       SPARK_USER: spark
 
-      PATH: /opt/spark/bin:/opt/spark/sbin:$PATH
+      # PATH: /opt/spark/bin:/opt/spark/sbin:$PATH
 
     command: >
       bash -c "
         export SPARK_WORKER_MEMORY=1G &&
         export SPARK_WORKER_CORES=1 &&
-        start-worker.sh spark://spark:7077 &&
+        /opt/spark/sbin/start-worker.sh spark://spark:7077 &&
         tail -f /dev/null
       "
 
